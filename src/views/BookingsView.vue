@@ -99,11 +99,12 @@ function deleteBooking(id: number): void {
               <v-icon icon="mdi-calendar-plus" />
             </v-avatar>
             <div>
-              <div class="card-heading">Новое бронирование</div>
+              <v-card-title class="pa-0 text-wrap card-heading">Новое бронирование</v-card-title>
               <div class="card-subheading">Заполните данные встречи</div>
             </div>
           </div>
 
+          <v-card-text class="pa-0">
           <v-form @submit.prevent="addBooking">
             <v-text-field
               v-model="draft.name"
@@ -157,6 +158,7 @@ function deleteBooking(id: number): void {
               Добавить бронирование
             </v-btn>
           </v-form>
+          </v-card-text>
         </v-card>
 
         <v-card class="hint-card pa-4 mt-4" rounded="xl" elevation="0">
