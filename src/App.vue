@@ -1,35 +1,49 @@
-<script setup lang="ts">
-import{ref,computed} from 'vue'
-import UserCard from './components/UserCard.vue'
-
-</script>
 <template>
   <v-app>
-        <v-app-bar>
-          <template v-slot:prepend>
-            <v-app-bar-nav-icon></v-app-bar-nav-icon>
-          </template>
+    <v-app-bar class="app-topbar" height="76" flat>
+      <v-container class="page-container d-flex align-center justify-space-between py-0">
+        <RouterLink to="/" class="brand-link">
+          <span class="brand-mark">
+            <v-icon icon="mdi-calendar-check-outline" size="25" />
+          </span>
+          <span class="brand-copy">
+            <strong>Кабинеты</strong>
+            <small>простое бронирование</small>
+          </span>
+        </RouterLink>
 
-          <v-app-bar-title>MySite</v-app-bar-title>
+        <nav class="d-flex align-center ga-1 ga-sm-3" aria-label="Основная навигация">
+          <v-btn
+            :to="{ name: 'home' }"
+            variant="text"
+            rounded="lg"
+            prepend-icon="mdi-home-variant-outline"
+            class="nav-button"
+          >
+            Главная
+          </v-btn>
+          <v-btn
+            :to="{ name: 'bookings' }"
+            variant="text"
+            rounded="lg"
+            prepend-icon="mdi-calendar-month-outline"
+            class="nav-button"
+          >
+            Бронирования
+          </v-btn>
+        </nav>
+      </v-container>
+    </v-app-bar>
 
-          <template v-slot:append>
-            <v-btn :to="{name:'home'}" variant="text">Главная</v-btn>
+    <v-main class="app-main">
+      <router-view />
+    </v-main>
 
-            <v-btn :to="{name:'about'}" variant="text">О нас</v-btn>
-
-            <v-btn :to="{name:'contacts'}" variant="text">Контакты</v-btn>
-            <v-btn :to="{name:'users'}" variant="text">Пользователи</v-btn>
-          </template>
-        </v-app-bar>
-        <v-main>
-          <router-view/>
-        </v-main>
-        <v-footer border>
-          
-        </v-footer>
-</v-app>
-
+    <v-footer class="app-footer" border>
+      <v-container class="page-container d-flex flex-wrap align-center justify-space-between py-3">
+        <span>Система бронирования кабинетов</span>
+        <span class="footer-muted">Vue 3 · TypeScript · Vuetify · Pinia</span>
+      </v-container>
+    </v-footer>
+  </v-app>
 </template>
-<style scoped>
-
-</style>
