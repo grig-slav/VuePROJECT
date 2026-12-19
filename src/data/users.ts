@@ -1,0 +1,30 @@
+export type User={
+    id:number
+    name:string
+    age:number
+    city:string
+    email:string
+}
+export const users:User[]=[
+    {
+    id:1,
+    name:"Bobb",
+    age:30,
+    city:"Krasnodar",
+    email:"bob@mail.ru"
+    },
+    {
+        id:2,
+        name:"Aboba",
+        age:23,
+        city:"Sochi",
+        email:"aboba@mail.ru"
+        },
+        {
+            id:3,
+            name:"Вася",
+            age:15,
+            city:"Москва",
+            email:"vasya@mail.ru"
+            },
+]
