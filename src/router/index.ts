@@ -1,5 +1,4 @@
 import { createRouter, createWebHistory } from 'vue-router'
-
 import HomeView from '@/views/HomeView.vue'
 import BookingsView from '@/views/BookingsView.vue'
 import BookingDetailsView from '@/views/BookingDetailsView.vue'
@@ -8,28 +7,23 @@ const routes = [
   {
     path: '/',
     name: 'home',
-    component: HomeView,
+    component: HomeView
   },
   {
     path: '/bookings',
     name: 'bookings',
-    component: BookingsView,
+    component: BookingsView
   },
   {
     path: '/bookings/:id',
-    name: 'booking-details',
-    component: BookingDetailsView,
-    props: true,
-  },
-  {
-    path: '/:pathMatch(.*)*',
-    redirect: { name: 'home' },
-  },
+    name: 'booking',
+    component: BookingDetailsView
+  }
 ]
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes,
+  routes
 })
 
 export default router
